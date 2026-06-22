@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./db:/app/db
+      - ./public/uploads:/app/public/uploads
+    environment:
+      - PORT=3001
+      - JWT_AUTH_KEY=${JWT_AUTH_KEY:-cle_super_mega_giga_ultra_trop_secrete}
+    restart: unless-stopped
